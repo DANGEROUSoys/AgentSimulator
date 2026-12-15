@@ -1,0 +1,62 @@
+\documentclass[border=1mm]{standalone}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\fontsize{14.4}{17}\selectfont
+\begin{tikzpicture}[
+    >=Latex,
+    box/.style={draw, rectangle, fill=white, align=center, inner xsep=4pt, inner ysep=4pt, minimum height=11mm},
+    lbl/.style={midway, above, yshift=1pt, fill=white, inner sep=1pt},
+    act/.style={draw, fill=white, line width=0.5pt}
+  ]
+  % X positions carefully spaced within 16.5 cm (~468 pt)
+  \def\xu{0.0}
+  \def\xh{3.2}
+  \def\xs{6.8}
+  \def\xr{10.1}
+  \def\xa{14.2}
+
+  % Participant headers
+  \node[box] (u) at (\xu, 0) {Пользо-\\ватель};
+  \node[box] (h) at (\xh, 0) {:Simulator\\HUD};
+  \node[box] (s) at (\xs, 0) {:Model\\Switcher};
+  \node[box] (r) at (\xr, 0) {:Benchmark\\Runner};
+  \node[box] (a) at (\xa, 0) {:Autonomous\\Agent};
+
+  % Vertical lifelines
+  \draw[dashed, dash pattern=on 3pt off 3pt] (\xu, -0.65) -- (\xu, -9.4);
+  \draw[dashed, dash pattern=on 3pt off 3pt] (\xh, -0.65) -- (\xh, -9.4);
+  \draw[dashed, dash pattern=on 3pt off 3pt] (\xs, -0.65) -- (\xs, -9.4);
+  \draw[dashed, dash pattern=on 3pt off 3pt] (\xr, -0.65) -- (\xr, -9.4);
+  \draw[dashed, dash pattern=on 3pt off 3pt] (\xa, -0.65) -- (\xa, -9.4);
+
+  % Activation bars
+  \filldraw[act] (\xs-0.11, -1.9) rectangle (\xs+0.11, -3.4);
+  \filldraw[act] (\xr-0.11, -4.6) rectangle (\xr+0.11, -8.3);
+  \filldraw[act] (\xa-0.11, -6.25) rectangle (\xa+0.11, -7.2);
+
+  % Loop frame
+  \draw (\xr-0.45, -5.0) rectangle (\xa+0.55, -7.65);
+  \node[draw, anchor=north west, fill=white, inner xsep=4pt, inner ysep=2pt] at (\xr-0.45, -5.0) {loop};
+  \node[anchor=north west, fill=white, inner sep=1pt] at (\xr+0.95, -5.08) {[100 эп., 10x]};
+
+  % Messages
+  \draw[->] (\xu, -1.2) -- (\xh, -1.2) node[lbl] {Выбор модели};
+  \draw[->] (\xh, -1.9) -- (\xs-0.11, -1.9) node[lbl] {SelectProfile};
+  \draw[->] (\xs+0.11, -2.65) -- (\xa, -2.65) node[lbl, pos=0.52] {Настроить ActionSpec};
+  \draw[->, dashed] (\xs-0.11, -3.4) -- (\xh, -3.4) node[lbl] {OnModelChanged};
+
+  \draw[->] (\xu, -4.1) -- (\xh, -4.1) node[lbl] {Старт теста};
+  \draw[->] (\xh, -4.6) -- (\xr-0.11, -4.6) node[lbl] {StartBenchmark};
+
+  \draw[->] (\xr+0.11, -6.25) -- (\xa-0.11, -6.25) node[lbl] {RestartClean};
+  \draw[->, dashed] (\xa-0.11, -7.2) -- (\xr+0.11, -7.2) node[lbl] {OnEpisodeCompleted};
+
+  \draw[->, dashed] (\xr-0.11, -8.3) -- (\xh, -8.3) node[lbl] {OnBenchmarkCompleted};
+  \draw[->] (\xh, -8.95) -- (\xu, -8.95) node[lbl] {Вывод графика};
+\end{tikzpicture}
+\end{document}
